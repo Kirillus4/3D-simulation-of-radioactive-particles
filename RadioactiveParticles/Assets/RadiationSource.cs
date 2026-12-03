@@ -12,7 +12,6 @@ public enum EmissionMode
 
 public class RadiationSource : MonoBehaviour
 {
-    // Настройки излучения
     [Header("Emission settings")]
     [SerializeField] private EmissionMode emissionMode;
 
@@ -26,9 +25,8 @@ public class RadiationSource : MonoBehaviour
     private float spreadAngle = 30f;
 
     [SerializeField, Range(-180f, 180f)]
-    private float rotationX;
+    private float rotationY;
 
-    // Настройки частиц
     [Header("Particle settings")]
     [SerializeField] private GameObject particlePrefab;
 
@@ -37,11 +35,9 @@ public class RadiationSource : MonoBehaviour
     [SerializeField, Min(0.1f)]
     private float particleLifetime = 10f;
 
-    // Настройки симуляции
     [Header("Simulation")]
     [SerializeField] private ParticleSimulation particleSimulation;
 
-    // Настройки пула
     [Header("Pool settings")]
     [SerializeField, Min(0)]
     private int prewarmCount = 100;
@@ -261,36 +257,41 @@ public class RadiationSource : MonoBehaviour
     // Выбор направления излучения
     private Vector3 GetEmissionDirection()
     {
-        Quaternion sourceRotation =
-            transform.rotation *
-            Quaternion.Euler(rotationX, 0f, 0f);
+        Vector3 baseDirection = Vector3.ProjectOnPlane(
+            transform.forward,
+            Vector3.up
+        ).normalized;
+
+        if (baseDirection == Vector3.zero)
+            baseDirection = Vector3.forward;
+
+        baseDirection = Quaternion.AngleAxis(rotationY, Vector3.up) * baseDirection;
 
         switch (emissionMode)
         {
             case EmissionMode.Sphere:
-                return Random.onUnitSphere;
+                {
+                    float angle = Random.Range(0f, 360f);
+
+                    return new Vector3(
+                        Mathf.Sin(angle * Mathf.Deg2Rad),
+                        0f,
+                        Mathf.Cos(angle * Mathf.Deg2Rad)
+                    );
+                }
+
             case EmissionMode.Cone:
-                return sourceRotation * GetConeDirection();
+                return Quaternion.AngleAxis(
+                    Random.Range(-spreadAngle, spreadAngle),
+                    Vector3.up
+                ) * baseDirection;
+
             case EmissionMode.Beam:
-                return sourceRotation * Vector3.forward;
+                return baseDirection;
+
             default:
-                return sourceRotation * Vector3.forward;
+                return baseDirection;
         }
-    }
-
-    // Генерация направления внутри конуса
-    private Vector3 GetConeDirection()
-    {
-        float cosMax = Mathf.Cos(spreadAngle * Mathf.Deg2Rad);
-        float cosTheta = Random.Range(cosMax, 1f);
-        float sinTheta = Mathf.Sqrt(1f - cosTheta * cosTheta);
-        float phi = Random.Range(0f, 2f * Mathf.PI);
-
-        return new Vector3(
-            sinTheta * Mathf.Cos(phi),
-            sinTheta * Mathf.Sin(phi),
-            cosTheta
-        );
     }
 
     // Очистка пула

@@ -506,10 +506,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadiationSource
   emissionMode: 0
-  emissionRate: 4
+  emissionRate: 15
   particleSpeed: 5
   spreadAngle: 30
-  rotationX: 0
+  rotationY: 0
   particlePrefab: {fileID: 6646864079103968747, guid: 6dae722b2542e3e4583ba717694af6ec, type: 3}
   isEmitting: 1
   particleLifetime: 10
