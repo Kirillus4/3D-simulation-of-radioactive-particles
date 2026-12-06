@@ -36,7 +36,7 @@ public class RadiationSource : MonoBehaviour
     private float particleLifetime = 10f;
 
     [Header("Simulation")]
-    [SerializeField] private ParticleSimulation particleSimulation;
+    private ParticleSimulation particleSimulation;
 
     [Header("Pool settings")]
     [SerializeField, Min(0)]
@@ -45,7 +45,7 @@ public class RadiationSource : MonoBehaviour
     [SerializeField, Min(1)]
     private int maxPoolSize = 1000;
 
-    // Хранение пула и активных частиц
+    
     private ObjectPool<GameObject> particlePool;
     private float emissionTimer;
     private readonly List<ActiveParticle> activeParticles = new();
@@ -60,19 +60,21 @@ public class RadiationSource : MonoBehaviour
         }
     }
 
-    // Инициализация пула
+    
     private void Awake()
     {
-        if (particlePrefab == null)
+        particleSimulation = ParticleSimulation.Instance;
+
+        if (particleSimulation == null)
         {
-            Debug.LogError("RadiationSource: нет префаба", this);
+            Debug.LogError("RadiationSource: нет ParticleSimulation", this);
             enabled = false;
             return;
         }
 
-        if (particleSimulation == null)
+        if (particlePrefab == null)
         {
-            Debug.LogError("RadiationSource: не назначен ParticleSimulation", this);
+            Debug.LogError("RadiationSource: нет префаба", this);
             enabled = false;
             return;
         }
@@ -90,7 +92,7 @@ public class RadiationSource : MonoBehaviour
         PrewarmPool();
     }
 
-    // Создание новых объектов для пула
+    
     private GameObject CreateParticle()
     {
         GameObject particle = Instantiate(particlePrefab);
@@ -107,7 +109,7 @@ public class RadiationSource : MonoBehaviour
         return particle;
     }
 
-    // Предварительное заполнение пула
+    
     private void PrewarmPool()
     {
         List<GameObject> prewarmed = new List<GameObject>();
@@ -140,7 +142,7 @@ public class RadiationSource : MonoBehaviour
         }
     }
 
-    // Проверка времени жизни частиц
+    
     private void UpdateActiveParticles()
     {
         for (int i = activeParticles.Count - 1; i >= 0; i--)
@@ -171,7 +173,7 @@ public class RadiationSource : MonoBehaviour
         }
     }
 
-    // Создание и запуск частиц
+    
     private void EmitParticle()
     {
         Vector3 direction = GetEmissionDirection();
@@ -201,16 +203,17 @@ public class RadiationSource : MonoBehaviour
             particleLifetime
         );
 
-        // Временно юзаем rigidbody
-        if (particle.TryGetComponent<Rigidbody>(out var rb))
-        {
-            rb.isKinematic = true;
-            rb.detectCollisions = false;
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            rb.position = transform.position;
-            rb.rotation = particleRotation;
-        }
+        // Временно юзаем rigidbody              // Уже без rigidbody
+        //
+        //if (particle.TryGetComponent<Rigidbody>(out var rb))
+        //{
+        //    rb.isKinematic = true;
+        //    rb.detectCollisions = false;
+        //    rb.linearVelocity = Vector3.zero;
+        //    rb.angularVelocity = Vector3.zero;
+        //    rb.position = transform.position;
+        //    rb.rotation = particleRotation;
+        //}
 
         particle.SetActive(true);
 
@@ -218,7 +221,14 @@ public class RadiationSource : MonoBehaviour
         particleSimulation.RegisterParticle(data);
     }
 
-    // Возврат частиц в пул
+
+    public void SetEmitting(bool value)
+    {
+        isEmitting = value;
+        emissionTimer = 0f;
+    }
+
+
     private void ReleaseParticle(GameObject particle)
     {
         if (particle == null)
@@ -247,14 +257,14 @@ public class RadiationSource : MonoBehaviour
         particle.SetActive(false);
     }
 
-    // Удаление лишних объектов
+    
     private void DestroyParticle(GameObject particle)
     {
         if (particle != null)
             Destroy(particle);
     }
 
-    // Выбор направления излучения
+    
     private Vector3 GetEmissionDirection()
     {
         Vector3 baseDirection = Vector3.ProjectOnPlane(
@@ -294,7 +304,7 @@ public class RadiationSource : MonoBehaviour
         }
     }
 
-    // Очистка пула
+    
     private void OnDestroy()
     {
         foreach (ActiveParticle particle in activeParticles)
