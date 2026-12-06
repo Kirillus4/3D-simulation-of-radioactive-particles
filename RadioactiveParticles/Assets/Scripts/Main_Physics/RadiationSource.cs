@@ -45,7 +45,7 @@ public class RadiationSource : MonoBehaviour
     [SerializeField, Min(1)]
     private int maxPoolSize = 1000;
 
-    
+
     private ObjectPool<GameObject> particlePool;
     private float emissionTimer;
     private readonly List<ActiveParticle> activeParticles = new();
@@ -60,7 +60,7 @@ public class RadiationSource : MonoBehaviour
         }
     }
 
-    
+
     private void Awake()
     {
         particleSimulation = ParticleSimulation.Instance;
@@ -92,7 +92,7 @@ public class RadiationSource : MonoBehaviour
         PrewarmPool();
     }
 
-    
+
     private GameObject CreateParticle()
     {
         GameObject particle = Instantiate(particlePrefab);
@@ -109,7 +109,7 @@ public class RadiationSource : MonoBehaviour
         return particle;
     }
 
-    
+
     private void PrewarmPool()
     {
         List<GameObject> prewarmed = new List<GameObject>();
@@ -142,7 +142,7 @@ public class RadiationSource : MonoBehaviour
         }
     }
 
-    
+
     private void UpdateActiveParticles()
     {
         for (int i = activeParticles.Count - 1; i >= 0; i--)
@@ -166,20 +166,27 @@ public class RadiationSource : MonoBehaviour
             }
             else
             {
-                Debug.LogError("RadiationSource: у частицы отсутствует ParticleData", particle.Object);
+                Debug.LogError("RadiationSource: у частицы нет ParticleData", particle.Object);
                 particlePool.Release(particle.Object);
                 activeParticles.RemoveAt(i);
             }
         }
     }
 
-    
+
     private void EmitParticle()
     {
         Vector3 direction = GetEmissionDirection();
         Quaternion particleRotation = Quaternion.LookRotation(direction);
 
         GameObject particle = particlePool.Get();
+
+        
+        if (particle.TryGetComponent<TrailRenderer>(out var trail))
+        {
+            trail.emitting = false;
+            trail.Clear();
+        }
 
         particle.transform.SetParent(null);
         particle.transform.SetPositionAndRotation(
@@ -217,6 +224,13 @@ public class RadiationSource : MonoBehaviour
 
         particle.SetActive(true);
 
+        
+        if (particle.TryGetComponent<TrailRenderer>(out trail))
+        {
+            trail.Clear();
+            trail.emitting = true;
+        }
+
         activeParticles.Add(new ActiveParticle(particle));
         particleSimulation.RegisterParticle(data);
     }
@@ -233,6 +247,13 @@ public class RadiationSource : MonoBehaviour
     {
         if (particle == null)
             return;
+
+        
+        if (particle.TryGetComponent<TrailRenderer>(out var trail))
+        {
+            trail.emitting = false;
+            trail.Clear();
+        }
 
         if (particle.TryGetComponent<ParticleData>(out var data))
         {
@@ -257,14 +278,14 @@ public class RadiationSource : MonoBehaviour
         particle.SetActive(false);
     }
 
-    
+
     private void DestroyParticle(GameObject particle)
     {
         if (particle != null)
             Destroy(particle);
     }
 
-    
+
     private Vector3 GetEmissionDirection()
     {
         Vector3 baseDirection = Vector3.ProjectOnPlane(
@@ -304,7 +325,7 @@ public class RadiationSource : MonoBehaviour
         }
     }
 
-    
+
     private void OnDestroy()
     {
         foreach (ActiveParticle particle in activeParticles)
