@@ -24,14 +24,14 @@ public class ParticleRenderer : MonoBehaviour
     {
         if (particlePrefab == null)
         {
-            Debug.LogError("ParticleRenderer: не назначен Particle Prefab", this);
+            Debug.LogError("ParticleRenderer: РЅРµ РЅР°Р·РЅР°С‡РµРЅ Particle Prefab", this);
             enabled = false;
             return;
         }
 
         if (particleMaterial == null)
         {
-            Debug.LogError("ParticleRenderer: не назначен Particle Material", this);
+            Debug.LogError("ParticleRenderer: РЅРµ РЅР°Р·РЅР°С‡РµРЅ Particle Material", this);
             enabled = false;
             return;
         }
@@ -41,7 +41,7 @@ public class ParticleRenderer : MonoBehaviour
         if (!particleMaterial.enableInstancing)
         {
             Debug.LogError(
-                "ParticleRenderer: включи Enable GPU Instancing у материала частиц",
+                "Р’ РјР°С‚РµСЂРёР°Р»Рµ С‡Р°СЃС‚РёС† РІС‹РєР»СЋС‡РµРЅ GPU Instancing.",
                 this
             );
 
@@ -107,6 +107,11 @@ public class ParticleRenderer : MonoBehaviour
             ShadowCastingMode.Off,
             false
         );
+    }
+
+    public void ClearCache()
+    {
+        visualTransforms.Clear();
     }
 
     private void OnDestroy()

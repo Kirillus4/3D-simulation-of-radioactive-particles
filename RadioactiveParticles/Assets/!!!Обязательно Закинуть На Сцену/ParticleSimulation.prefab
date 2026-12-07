@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4435497165788771559}
   - component: {fileID: 5033471025319500595}
+  - component: {fileID: 7200310665200100001}
+  - component: {fileID: 7200310665200100002}
   m_Layer: 0
   m_Name: ParticleSimulation
   m_TagString: Untagged
@@ -44,3 +46,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 003bd49ba93a12c45b40df75a0d397fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParticleSimulation
+--- !u!114 &7200310665200100001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692459401948026436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 439b8e5804f907043b18c76d53f8ef17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DragManager
+--- !u!114 &7200310665200100002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692459401948026436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e62255794ee4414b28a9252709ac254, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentPanel
+  canvasPrefab: {fileID: 1103, guid: a1834ea464ca48e7a84f77888df9f6a0, type: 3}

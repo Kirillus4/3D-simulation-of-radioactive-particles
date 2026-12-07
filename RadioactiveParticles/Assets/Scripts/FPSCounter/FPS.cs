@@ -4,7 +4,7 @@ using TMPro;
 public class FPSCounter : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _fpsText;
-    [SerializeField] private float _updateInterval = 0.1f; // 10 раз в секунду
+    [SerializeField] private float _updateInterval = 0.1f;
 
     private float _timer;
     private int _frames;

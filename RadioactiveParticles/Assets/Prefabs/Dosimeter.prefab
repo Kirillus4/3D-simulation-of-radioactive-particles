@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5035827122267935059}
   - component: {fileID: 4982908455422229823}
+  - component: {fileID: 7200310665200100001}
   m_Layer: 0
   m_Name: Dosimeter
   m_TagString: Untagged
@@ -178,3 +179,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0ff93fb9e436f0544ad0b3b499d6638e, type: 3}
   m_PrefabInstance: {fileID: 6784665306487833899}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7200310665200100001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7522850869946039775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08e7130b20e6bfa4fa38dbc88d1e0e40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableObject
+  displayName: Дозиметр

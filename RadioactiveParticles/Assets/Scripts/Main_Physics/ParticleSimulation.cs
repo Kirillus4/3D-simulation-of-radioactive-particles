@@ -15,7 +15,7 @@ public class ParticleSimulation : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
-            Debug.LogError("В сцене уже существует particleSimulation", this);
+            Debug.LogError("РќР° СЃС†РµРЅРµ СѓР¶Рµ РµСЃС‚СЊ ParticleSimulation.", this);
             Destroy(gameObject);
             return;
         }
@@ -37,6 +37,8 @@ public class ParticleSimulation : MonoBehaviour
     private void Update()
     {
         float deltaTime = Time.deltaTime;
+        if (deltaTime <= 0f)
+            return;
 
         for (int i = activeParticles.Count - 1; i >= 0; i--)
         {

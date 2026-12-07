@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7709131233728108102}
   - component: {fileID: 3511378216821376137}
   - component: {fileID: 2453342102816158998}
+  - component: {fileID: 7200310665200100001}
   m_Layer: 0
   m_Name: SecondaryRadSource
   m_TagString: Untagged
@@ -151,3 +152,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3c70cc777733c2745b72b8b9e146d6d9, type: 3}
   m_PrefabInstance: {fileID: 8610373429228695647}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7200310665200100001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7601056278288079196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08e7130b20e6bfa4fa38dbc88d1e0e40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableObject
+  displayName: Вторичный источник

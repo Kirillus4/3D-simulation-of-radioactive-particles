@@ -1,9 +1,16 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Dosimeter : MonoBehaviour
+public class Dosimeter : MonoBehaviour, IEquipmentSettings
 {
+    public void EditSettings(IEquipmentControls controls)
+    {
+        controls.Slider("Радиус регистрации", detectionRadius, 0.1f, 5f, value => detectionRadius = value);
+        controls.Slider("Масса детектора", detectorMass, 0.01f, 10f, value => detectorMass = value);
+        controls.Slider("Чувствительность", doseSensitivity, 0f, 10f, value => doseSensitivity = value);
+        controls.Slider("Верхний предел шкалы", criticalDose, 0.01f, 500f, value => criticalDose = value);
+    }
+
     private static readonly List<Dosimeter> activeDosimeters = new();
 
     [Header("Detection settings")]
@@ -69,7 +76,6 @@ public class Dosimeter : MonoBehaviour
                 continue;
 
             Vector3 offset = particle.Position - transform.position;
-            offset.y = 0f;
 
             if (offset.sqrMagnitude > detectionRadius * detectionRadius)
                 continue;

@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,8 +8,20 @@ public enum BarrierType
 }
 
 [RequireComponent(typeof(BoxCollider))]
-public class Barrier : MonoBehaviour
+public class Barrier : MonoBehaviour, IEquipmentSettings
 {
+    private static readonly string[] Modes = { "Глухая", "Проницаемая" };
+
+    public void EditSettings(IEquipmentControls controls)
+    {
+        controls.Choice((int)barrierType, Modes, value => barrierType = (BarrierType)value);
+        if (barrierType == BarrierType.Configurable)
+        {
+            controls.Slider("Плотность", density, 0f, 10f, value => density = value);
+            controls.Slider("Коэффициент ослабления", attenuationCoefficient, 0f, 5f, value => attenuationCoefficient = value);
+        }
+    }
+
     private static readonly List<Barrier> activeBarriers = new();
 
     [Header("Barrier settings")]
@@ -71,6 +82,7 @@ public class Barrier : MonoBehaviour
         Vector3 halfSize = boxCollider.size * 0.5f;
 
         return Mathf.Abs(localPosition.x) <= halfSize.x &&
+               Mathf.Abs(localPosition.y) <= halfSize.y &&
                Mathf.Abs(localPosition.z) <= halfSize.z;
     }
 
@@ -98,6 +110,9 @@ public class Barrier : MonoBehaviour
             localStart.x, direction.x,
             -halfSize.x, halfSize.x,
             ref tEnter, ref tExit))
+            return false;
+
+        if (!ClipAxis(localStart.y, direction.y, -halfSize.y, halfSize.y, ref tEnter, ref tExit))
             return false;
 
         if (!ClipAxis(

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8830682526561387081}
   - component: {fileID: 3663111543317706708}
   - component: {fileID: 633661031148972535}
+  - component: {fileID: 7200310665200100001}
   m_Layer: 0
   m_Name: Barrier
   m_TagString: Untagged
@@ -148,3 +149,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e846cde5b696c9d428818f08af9d5d7b, type: 3}
   m_PrefabInstance: {fileID: 8550355502453926952}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7200310665200100001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2580215282312740604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08e7130b20e6bfa4fa38dbc88d1e0e40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableObject
+  displayName: Преграда

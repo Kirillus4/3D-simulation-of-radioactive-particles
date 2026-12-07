@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8234540320359809089}
   - component: {fileID: 5451843367400179148}
   - component: {fileID: 1891460538499275913}
+  - component: {fileID: 7200310665200100001}
   m_Layer: 0
   m_Name: Mirror
   m_TagString: Untagged
@@ -145,3 +146,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e9d3a30d8150aea42873187a3b9817e0, type: 3}
   m_PrefabInstance: {fileID: 3475493316825839094}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7200310665200100001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6542314448097399528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08e7130b20e6bfa4fa38dbc88d1e0e40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableObject
+  displayName: Зеркало

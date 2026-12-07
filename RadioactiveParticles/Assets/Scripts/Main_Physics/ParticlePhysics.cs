@@ -85,7 +85,11 @@ public class ParticlePhysics
             float attenuation =
                 barrier.GetAttenuationFactor(thickness);
 
-            newVelocity *= Mathf.Sqrt(attenuation);
+            if (Random.value > attenuation)
+            {
+                particle.Kill();
+                return;
+            }
         }
 
         foreach (Mirror mirror in mirrors)

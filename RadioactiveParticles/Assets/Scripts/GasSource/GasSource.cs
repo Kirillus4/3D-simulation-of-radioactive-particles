@@ -1,9 +1,16 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GasSource : MonoBehaviour
+public class GasSource : MonoBehaviour, IEquipmentSettings
 {
+    public void EditSettings(IEquipmentControls controls)
+    {
+        controls.Slider("Радиус зоны", radius, 0.1f, 20f, value => radius = value);
+        controls.Slider("Плотность", density, 0f, 10f, value => density = value);
+        controls.Slider("Убывание плотности", densityFalloff, 0f, 5f, value => densityFalloff = value);
+        controls.Slider("Коэффициент замедления", slowdownCoefficient, 0f, 5f, value => slowdownCoefficient = value);
+    }
+
     private static readonly List<GasSource> activeSources = new();
 
     [Header("Gas settings")]

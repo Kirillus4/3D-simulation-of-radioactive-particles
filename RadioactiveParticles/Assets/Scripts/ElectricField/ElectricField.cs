@@ -1,9 +1,15 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ElectricField : MonoBehaviour
+public class ElectricField : MonoBehaviour, IEquipmentSettings
 {
+    public void EditSettings(IEquipmentControls controls)
+    {
+        controls.Slider("Радиус поля", radius, 0.1f, 20f, value => radius = value);
+        controls.Slider("Напряжённость", strength, 0f, 100f, value => strength = value);
+        controls.Toggle("Положительный заряд", isPositive, value => isPositive = value);
+    }
+
     private static readonly List<ElectricField> activeFields = new();
 
     [SerializeField, Min(0.1f)]

@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -62,6 +61,10 @@ public class Mirror : MonoBehaviour
             ref localNormal))
             return false;
 
+        if (!CheckAxis(localStart.y, direction.y, halfSize.y, Vector3.up,
+            ref tEnter, ref tExit, ref localNormal))
+            return false;
+
         if (!CheckAxis(
             localStart.z,
             direction.z,
@@ -72,7 +75,6 @@ public class Mirror : MonoBehaviour
             ref localNormal))
             return false;
 
-        
         if (tEnter < 0f || tEnter > 1f || tEnter > tExit)
             return false;
 
@@ -81,7 +83,6 @@ public class Mirror : MonoBehaviour
 
         Vector3 collisionPoint = Vector3.Lerp(start, end, tEnter);
 
-        
         Vector3 remainingMovement = end - collisionPoint;
 
         reflectedPosition =
@@ -89,7 +90,6 @@ public class Mirror : MonoBehaviour
             Vector3.Reflect(remainingMovement, normal) +
             normal * 0.001f;
 
-        
         reflectedVelocity = Vector3.Reflect(velocity, normal);
 
         return true;

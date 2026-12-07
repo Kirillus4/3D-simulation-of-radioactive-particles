@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
@@ -10,8 +9,24 @@ public enum EmissionMode
     Beam
 }
 
-public class RadiationSource : MonoBehaviour
+public class RadiationSource : MonoBehaviour, IEquipmentSettings
 {
+    private static readonly string[] Modes = { "–°—Ñ–µ—Ä–∞", "–ö–æ–Ω—É—Å", "–õ—É—á" };
+
+    public void EditSettings(IEquipmentControls controls)
+    {
+        controls.Choice((int)emissionMode, Modes, value => emissionMode = (EmissionMode)value);
+        if (!TryGetComponent<RadiationActivator>(out _))
+        {
+            controls.Toggle("–ò–∑–ª—É—á–µ–Ω–∏–µ", isEmitting, SetEmitting);
+        }
+        controls.Slider("–ß–∞—Å—Ç–∏—Ü –≤ —Å–µ–∫—É–Ω–¥—É", emissionRate, 0.1f, 500f, value => emissionRate = value);
+        controls.Slider("–°–∫–æ—Ä–æ—Å—Ç—å —á–∞—Å—Ç–∏—Ü", particleSpeed, 0f, 30f, value => particleSpeed = value);
+        controls.Slider("–í—Ä–µ–º—è –∂–∏–∑–Ω–∏, —Å", particleLifetime, 0.1f, 30f, value => particleLifetime = value);
+        if (emissionMode == EmissionMode.Cone)
+            controls.Slider("–£–≥–æ–ª –æ—Ç –æ—Å–∏ –∫–æ–Ω—É—Å–∞, ¬∞", spreadAngle, 0f, 90f, value => spreadAngle = value);
+    }
+
     [Header("Emission settings")]
     [SerializeField] private EmissionMode emissionMode;
 
@@ -35,7 +50,6 @@ public class RadiationSource : MonoBehaviour
     [SerializeField, Min(0.1f)]
     private float particleLifetime = 10f;
 
-    [Header("Simulation")]
     private ParticleSimulation particleSimulation;
 
     [Header("Pool settings")]
@@ -45,36 +59,30 @@ public class RadiationSource : MonoBehaviour
     [SerializeField, Min(1)]
     private int maxPoolSize = 1000;
 
-
     private ObjectPool<GameObject> particlePool;
     private float emissionTimer;
-    private readonly List<ActiveParticle> activeParticles = new();
-
-    private class ActiveParticle
-    {
-        public GameObject Object;
-
-        public ActiveParticle(GameObject obj)
-        {
-            Object = obj;
-        }
-    }
-
+    private readonly List<GameObject> activeParticles = new();
 
     private void Awake()
     {
+        if (rotationY != 0f)
+        {
+            transform.Rotate(Vector3.up, rotationY, Space.World);
+            rotationY = 0f;
+        }
+
         particleSimulation = ParticleSimulation.Instance;
 
         if (particleSimulation == null)
         {
-            Debug.LogError("RadiationSource: ÌÂÚ ParticleSimulation", this);
+            Debug.LogError("RadiationSource: –Ω–µ—Ç ParticleSimulation", this);
             enabled = false;
             return;
         }
 
         if (particlePrefab == null)
         {
-            Debug.LogError("RadiationSource: ÌÂÚ ÔÂÙ‡·‡", this);
+            Debug.LogError("RadiationSource: –Ω–µ—Ç –ø—Ä–µ—Ñ–∞–±–∞", this);
             enabled = false;
             return;
         }
@@ -92,7 +100,6 @@ public class RadiationSource : MonoBehaviour
         PrewarmPool();
     }
 
-
     private GameObject CreateParticle()
     {
         GameObject particle = Instantiate(particlePrefab);
@@ -108,7 +115,6 @@ public class RadiationSource : MonoBehaviour
 
         return particle;
     }
-
 
     private void PrewarmPool()
     {
@@ -142,37 +148,35 @@ public class RadiationSource : MonoBehaviour
         }
     }
 
-
     private void UpdateActiveParticles()
     {
         for (int i = activeParticles.Count - 1; i >= 0; i--)
         {
-            ActiveParticle particle = activeParticles[i];
+            GameObject particle = activeParticles[i];
 
-            if (particle.Object == null)
+            if (particle == null)
             {
                 activeParticles.RemoveAt(i);
                 continue;
             }
 
-            if (particle.Object.TryGetComponent<ParticleData>(out var data))
+            if (particle.TryGetComponent<ParticleData>(out var data))
             {
                 if (!data.IsAlive)
                 {
                     particleSimulation.UnregisterParticle(data);
-                    particlePool.Release(particle.Object);
+                    particlePool.Release(particle);
                     activeParticles.RemoveAt(i);
                 }
             }
             else
             {
-                Debug.LogError("RadiationSource: Û ˜‡ÒÚËˆ˚ ÌÂÚ ParticleData", particle.Object);
-                particlePool.Release(particle.Object);
+                Debug.LogError("RadiationSource: —É —á–∞—Å—Ç–∏—Ü—ã –Ω–µ—Ç ParticleData", particle);
+                particlePool.Release(particle);
                 activeParticles.RemoveAt(i);
             }
         }
     }
-
 
     private void EmitParticle()
     {
@@ -181,7 +185,6 @@ public class RadiationSource : MonoBehaviour
 
         GameObject particle = particlePool.Get();
 
-        
         if (particle.TryGetComponent<TrailRenderer>(out var trail))
         {
             trail.emitting = false;
@@ -197,7 +200,7 @@ public class RadiationSource : MonoBehaviour
 
         if (!particle.TryGetComponent<ParticleData>(out var data))
         {
-            Debug.LogError("RadiationSource: Û ÔÂÙ‡·‡ ÓÚÒÛÚÒÚ‚ÛÂÚ ParticleData", particle);
+            Debug.LogError("RadiationSource: —É –ø—Ä–µ—Ñ–∞–±–∞ –æ—Ç—Å—É—Ç—Å—Ç–≤—É–µ—Ç ParticleData", particle);
             particlePool.Release(particle);
             return;
         }
@@ -205,36 +208,22 @@ public class RadiationSource : MonoBehaviour
         data.Initialize(
             transform.position,
             direction * particleSpeed,
-            1f, // Ã‡ÒÒ‡
-            1f, // «‡ˇ‰
+            1f,
+            1f,
             particleLifetime
         );
 
-        // ¬ÂÏÂÌÌÓ ˛Á‡ÂÏ rigidbody              // ”ÊÂ ·ÂÁ rigidbody
-        //
-        //if (particle.TryGetComponent<Rigidbody>(out var rb))
-        //{
-        //    rb.isKinematic = true;
-        //    rb.detectCollisions = false;
-        //    rb.linearVelocity = Vector3.zero;
-        //    rb.angularVelocity = Vector3.zero;
-        //    rb.position = transform.position;
-        //    rb.rotation = particleRotation;
-        //}
-
         particle.SetActive(true);
 
-        
         if (particle.TryGetComponent<TrailRenderer>(out trail))
         {
             trail.Clear();
             trail.emitting = true;
         }
 
-        activeParticles.Add(new ActiveParticle(particle));
+        activeParticles.Add(particle);
         particleSimulation.RegisterParticle(data);
     }
-
 
     public void SetEmitting(bool value)
     {
@@ -242,13 +231,11 @@ public class RadiationSource : MonoBehaviour
         emissionTimer = 0f;
     }
 
-
     private void ReleaseParticle(GameObject particle)
     {
         if (particle == null)
             return;
 
-        
         if (particle.TryGetComponent<TrailRenderer>(out var trail))
         {
             trail.emitting = false;
@@ -278,13 +265,11 @@ public class RadiationSource : MonoBehaviour
         particle.SetActive(false);
     }
 
-
     private void DestroyParticle(GameObject particle)
     {
         if (particle != null)
             Destroy(particle);
     }
-
 
     private Vector3 GetEmissionDirection()
     {
@@ -296,48 +281,35 @@ public class RadiationSource : MonoBehaviour
         if (baseDirection == Vector3.zero)
             baseDirection = Vector3.forward;
 
-        baseDirection = Quaternion.AngleAxis(rotationY, Vector3.up) * baseDirection;
+        float angle = 0f;
+        if (emissionMode == EmissionMode.Sphere)
+            angle = Random.Range(0f, 360f);
+        else if (emissionMode == EmissionMode.Cone)
+            angle = Random.Range(-spreadAngle, spreadAngle);
 
-        switch (emissionMode)
-        {
-            case EmissionMode.Sphere:
-                {
-                    float angle = Random.Range(0f, 360f);
-
-                    return new Vector3(
-                        Mathf.Sin(angle * Mathf.Deg2Rad),
-                        0f,
-                        Mathf.Cos(angle * Mathf.Deg2Rad)
-                    );
-                }
-
-            case EmissionMode.Cone:
-                return Quaternion.AngleAxis(
-                    Random.Range(-spreadAngle, spreadAngle),
-                    Vector3.up
-                ) * baseDirection;
-
-            case EmissionMode.Beam:
-                return baseDirection;
-
-            default:
-                return baseDirection;
-        }
+        return Quaternion.AngleAxis(angle, Vector3.up) * baseDirection;
     }
 
-
-    private void OnDestroy()
+    public void ClearParticles()
     {
-        foreach (ActiveParticle particle in activeParticles)
+        foreach (GameObject particle in activeParticles)
         {
-            if (particle.Object != null &&
-                particle.Object.TryGetComponent<ParticleData>(out var data))
+            if (particle != null &&
+                particle.TryGetComponent<ParticleData>(out var data))
             {
-                particleSimulation?.UnregisterParticle(data);
+                if (particleSimulation)
+                    particleSimulation.UnregisterParticle(data);
+                particle.SetActive(false);
+                Destroy(particle);
             }
         }
 
         activeParticles.Clear();
+    }
+
+    private void OnDestroy()
+    {
+        ClearParticles();
         particlePool?.Dispose();
     }
 }

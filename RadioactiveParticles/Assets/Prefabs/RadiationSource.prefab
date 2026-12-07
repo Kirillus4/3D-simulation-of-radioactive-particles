@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4977098991367920553}
   - component: {fileID: 8601757580392069987}
+  - component: {fileID: 7200310665200100001}
   m_Layer: 0
   m_Name: RadiationSource
   m_TagString: Untagged
@@ -133,3 +134,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 130c7d6475f11df43a3433ceada3d8ee, type: 3}
   m_PrefabInstance: {fileID: 8783310645959858479}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7200310665200100001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6489604086957853973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08e7130b20e6bfa4fa38dbc88d1e0e40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableObject
+  displayName: Излучатель

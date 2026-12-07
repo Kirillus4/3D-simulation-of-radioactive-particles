@@ -1,8 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MagneticField : MonoBehaviour
+public class MagneticField : MonoBehaviour, IEquipmentSettings
 {
+    public void EditSettings(IEquipmentControls controls)
+    {
+        controls.Slider("Радиус поля", radius, 0.1f, 20f, value => radius = value);
+        controls.Slider("Индукция поля", strength, 0f, 100f, value => strength = value);
+    }
+
     private static readonly List<MagneticField> activeFields = new();
 
     [SerializeField, Min(0.1f)]

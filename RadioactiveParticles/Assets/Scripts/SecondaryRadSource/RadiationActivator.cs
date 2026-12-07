@@ -1,10 +1,17 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(RadiationSource))]
-public class RadiationActivator : MonoBehaviour
+public class RadiationActivator : MonoBehaviour, IEquipmentSettings
 {
+    public void EditSettings(IEquipmentControls controls)
+    {
+        controls.Slider("Р Р°РґРёСѓСЃ СЂРµРіРёСЃС‚СЂР°С†РёРё", detectionRadius, 0.1f, 5f, value => detectionRadius = value);
+        controls.Slider("РњР°СЃСЃР° СЃС‚РµСЂР¶РЅСЏ", detectorMass, 0.01f, 10f, value => detectorMass = value);
+        controls.Slider("Р§СѓРІСЃС‚РІРёС‚РµР»СЊРЅРѕСЃС‚СЊ", doseSensitivity, 0f, 10f, value => doseSensitivity = value);
+        controls.Slider("Р”РѕР·Р° РґР»СЏ РІРєР»СЋС‡РµРЅРёСЏ", criticalDose, 0.01f, 500f, value => criticalDose = value);
+    }
+
     [Header("Detection settings")]
     [SerializeField, Min(0.1f)]
     private float detectionRadius = 5f;
@@ -24,6 +31,9 @@ public class RadiationActivator : MonoBehaviour
 
     private RadiationSource radiationSource;
     private bool isActivated;
+    public bool Activated => isActivated;
+    public float CurrentDose => currentDose;
+    public float CriticalDose => criticalDose;
 
     private void Awake()
     {
@@ -34,7 +44,7 @@ public class RadiationActivator : MonoBehaviour
 
     private void Update()
     {
-        if (isActivated)
+        if (isActivated || Time.deltaTime <= 0f)
             return;
 
         UpdateDose();
@@ -56,7 +66,6 @@ public class RadiationActivator : MonoBehaviour
                 continue;
 
             Vector3 offset = particle.Position - transform.position;
-            offset.y = 0f;
 
             if (offset.sqrMagnitude > detectionRadius * detectionRadius)
                 continue;
@@ -72,7 +81,6 @@ public class RadiationActivator : MonoBehaviour
         isActivated = true;
         radiationSource.SetEmitting(true);
 
-        //Debug.Log("Объект достиг киртической дозы и стал 2 источником", this);
     }
 
     private void OnDrawGizmosSelected()

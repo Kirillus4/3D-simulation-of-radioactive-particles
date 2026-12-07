@@ -166,6 +166,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7338079679785669445}
   - component: {fileID: 6543750490745318945}
+  - component: {fileID: 7200310665200100001}
   m_Layer: 0
   m_Name: GasSource
   m_TagString: Untagged
@@ -284,3 +285,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 22a13c0480bb5f5488f80803ade0aee1, type: 3}
   m_PrefabInstance: {fileID: 1678921494153724779}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7200310665200100001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8946644595160318190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08e7130b20e6bfa4fa38dbc88d1e0e40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableObject
+  displayName: Газовая камера
